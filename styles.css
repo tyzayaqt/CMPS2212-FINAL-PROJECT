@@ -1,0 +1,644 @@
+/* ==========================================================================
+   Belize Tourism Arrivals — Styles
+   Aesthetic: Kawaii Desktop OS — soft pink grid paper, pastel window chrome,
+   dreamy purples and peach, cute rounded everything. Inspired by peachisty.
+   Students: do not modify this file. Focus on the JS layers.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ---------- Design tokens ---------- */
+:root {
+  --pink-100: #fff0f5;
+  --pink-200: #ffd6e8;
+  --pink-300: #ffb3d1;
+  --pink-400: #ff85b3;
+  --pink-500: #f76ba0;
+
+  --lavender-100: #f3eeff;
+  --lavender-200: #e0d4ff;
+  --lavender-300: #c4aef5;
+  --lavender-400: #9b7ee8;
+  --lavender-500: #7c5cbf;
+
+  --peach-100: #fff4ee;
+  --peach-200: #ffd9c0;
+  --peach-300: #ffb899;
+
+  --blue-soft:  #b8d8f8;
+  --blue-mid:   #7db8f0;
+  --teal-soft:  #b8ede8;
+
+  --cream:      #fffaf7;
+  --grid-line:  rgba(200, 160, 200, 0.25);
+
+  --ink:        #4a3060;
+  --ink-soft:   #7a5a90;
+  --ink-mute:   #b09ac0;
+
+  --window-bg:    rgba(255,255,255,0.82);
+  --window-title: linear-gradient(90deg, #e8b4d0 0%, #c8a4e8 100%);
+  --glass:        rgba(255,255,255,0.65);
+
+  --shadow-sm:  0 2px 8px rgba(150,90,180,0.12);
+  --shadow-md:  0 4px 20px rgba(150,90,180,0.18);
+  --shadow-lg:  0 8px 32px rgba(150,90,180,0.22);
+  --shadow-cute: 4px 4px 0px rgba(180,130,210,0.35);
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  --font-display: 'Baloo 2', cursive;
+  --font-body:    'Nunito', sans-serif;
+  --font-mono:    'Share Tech Mono', monospace;
+
+  --border-cute: 2px solid rgba(180,130,210,0.4);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+button { font: inherit; cursor: pointer; }
+input, select { font: inherit; }
+
+/* ---------- Grid paper background ---------- */
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: #fce8f3;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  padding: 2rem 1.5rem 4rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft vignette over grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(255,192,220,0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 5%,  rgba(200,170,255,0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 95%, rgba(255,180,210,0.3)  0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * { position: relative; z-index: 1; }
+
+/* ---------- Header — OS window style ---------- */
+.app-header {
+  max-width: 1160px;
+  margin: 0 auto 1.5rem;
+  background: var(--window-bg);
+  border: var(--border-cute);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cute);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Window title bar */
+.app-header::before {
+  content: '✿  BELIZE TOURISM DATA  ✿';
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--window-title);
+  padding: 0.45rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: white;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 2px rgba(120,60,160,0.4);
+}
+
+/* Window traffic lights */
+.app-header::after {
+  content: '● ● ●';
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.3em;
+}
+
+.app-header { position: relative; }
+
+.app-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin: 0 0 0.2rem;
+  color: var(--lavender-500);
+  letter-spacing: -0.01em;
+  padding: 1rem 1.5rem 0;
+  line-height: 1.1;
+}
+
+.app-title .accent {
+  color: var(--pink-500);
+  font-style: italic;
+}
+
+.app-subtitle {
+  margin: 0;
+  padding: 0 1.5rem 1.2rem;
+  color: var(--ink-mute);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* ---------- Main layout ---------- */
+.app-main {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- Controls — cute window panel ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 0.85rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--border-cute);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cute);
+  align-items: end;
+  position: relative;
+}
+
+/* Cute corner star decorations */
+.controls::before {
+  content: '✦';
+  position: absolute;
+  top: -10px;
+  left: 14px;
+  font-size: 1.2rem;
+  color: var(--pink-400);
+  text-shadow: 0 0 6px rgba(247,107,160,0.5);
+}
+
+.controls::after {
+  content: '✦';
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  font-size: 1.2rem;
+  color: var(--lavender-300);
+  text-shadow: 0 0 6px rgba(155,126,232,0.5);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.control label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--lavender-400);
+  letter-spacing: 0.05em;
+}
+
+.control input,
+.control select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255,255,255,0.9);
+  border: 2px solid var(--pink-200);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.85rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  box-shadow: var(--shadow-sm);
+}
+
+.control select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c4aef5' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 10px;
+  padding-right: 2.2rem;
+}
+
+.control input:focus,
+.control select:focus {
+  outline: none;
+  border-color: var(--lavender-300);
+  box-shadow: 0 0 0 3px rgba(196,174,245,0.3), var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.btn-reset {
+  background: linear-gradient(135deg, var(--pink-400) 0%, var(--lavender-400) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 1.3rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  height: fit-content;
+  box-shadow: 3px 3px 0 rgba(155,100,200,0.4);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.btn-reset:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 0 rgba(155,100,200,0.4);
+  filter: brightness(1.05);
+}
+
+.btn-reset:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 rgba(155,100,200,0.4);
+}
+
+.btn-reset:focus-visible {
+  outline: 3px solid var(--peach-300);
+  outline-offset: 2px;
+}
+
+/* ---------- Status bar ---------- */
+.status-bar {
+  padding: 0.55rem 1.1rem;
+  background: rgba(255,255,255,0.75);
+  border: var(--border-cute);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+}
+
+.status-bar::before {
+  content: '🌸';
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+.status-bar.is-error {
+  background: #fff0f0;
+  border-color: var(--pink-300);
+  color: #c44060;
+}
+
+.status-bar.is-error::before { content: '💔'; }
+
+/* ---------- Table — main window ---------- */
+.table-wrap {
+  background: var(--window-bg);
+  border: var(--border-cute);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cute);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+/* Table header — pastel gradient title bar */
+.data-table thead {
+  background: linear-gradient(90deg,
+    #f0c8e0 0%,
+    #e0c8f0 35%,
+    #c8d8f8 70%,
+    #c8f0e8 100%
+  );
+}
+
+.data-table th {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--lavender-500);
+  user-select: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.data-table th[data-sort-column] {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.data-table th[data-sort-column]:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* Sort arrows */
+.data-table th.is-sort-asc::after,
+.data-table th.is-sort-desc::after {
+  content: '';
+  display: inline-block;
+  margin-left: 0.4rem;
+  border: 4px solid transparent;
+  vertical-align: middle;
+  position: relative;
+}
+
+.data-table th.is-sort-asc::after {
+  border-bottom-color: var(--pink-500);
+  top: -3px;
+}
+
+.data-table th.is-sort-desc::after {
+  border-top-color: var(--pink-500);
+  top: 2px;
+}
+
+.data-table th.num { text-align: right; }
+.data-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--lavender-400);
+  font-weight: 600;
+}
+
+/* Zebra rows with cute pastel tints */
+.data-table tbody tr {
+  border-bottom: 1px solid rgba(210,170,230,0.2);
+  transition: background 0.12s, transform 0.1s;
+  cursor: pointer;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: rgba(240,220,255,0.18);
+}
+
+.data-table tbody tr:last-child { border-bottom: none; }
+
+.data-table tbody tr:hover {
+  background: rgba(255,192,220,0.22);
+  transform: translateX(2px);
+}
+
+.data-table td {
+  padding: 0.7rem 1rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.data-table .empty-row td {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* Purpose badges — candy colours */
+.purpose-badge {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  font-size: 0.73rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: var(--lavender-200);
+  color: var(--lavender-500);
+  border: 1.5px solid var(--lavender-300);
+}
+
+/* ---------- Pagination — cute button row ---------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem;
+}
+
+.pagination button {
+  background: rgba(255,255,255,0.85);
+  border: 2px solid var(--pink-200);
+  border-radius: var(--radius-md);
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1rem;
+  color: var(--lavender-400);
+  font-weight: 700;
+  transition: all 0.15s;
+  box-shadow: 2px 2px 0 rgba(180,130,210,0.25);
+}
+
+.pagination button:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--pink-200), var(--lavender-200));
+  border-color: var(--lavender-300);
+  color: var(--lavender-500);
+  transform: translateY(-2px);
+  box-shadow: 2px 4px 0 rgba(180,130,210,0.3);
+}
+
+.pagination button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 1px 1px 0 rgba(180,130,210,0.3);
+}
+
+.pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pagination .page-info {
+  margin: 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--lavender-400);
+  min-width: 8rem;
+  text-align: center;
+  background: rgba(255,255,255,0.75);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--lavender-200);
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  max-width: 1160px;
+  margin: 2.5rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 2px dashed rgba(200,160,220,0.5);
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* ---------- Row Detail Modal ---------- */
+.row-detail {
+  position: fixed;
+  inset: 0;
+  background: rgba(90, 50, 120, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100;
+  padding: 1rem;
+}
+
+.row-detail.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.row-detail-panel {
+  background: rgba(255,250,255,0.96);
+  border: var(--border-cute);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), 6px 6px 0 rgba(180,130,210,0.3);
+  max-width: 460px;
+  width: 100%;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  animation: panel-pop 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes panel-pop {
+  from { transform: scale(0.85) translateY(20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);        opacity: 1; }
+}
+
+.row-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 2px solid rgba(210,170,230,0.3);
+  background: linear-gradient(90deg, #f0c8e0, #e0c8f0);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.row-detail-header h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--lavender-500);
+  margin: 0;
+}
+
+.row-detail-close {
+  background: rgba(255,255,255,0.6);
+  border: 2px solid rgba(210,170,230,0.5);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--lavender-400);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.15s;
+  padding: 0;
+}
+
+.row-detail-close:hover {
+  background: white;
+  transform: rotate(90deg);
+  color: var(--pink-500);
+}
+
+.row-detail-close:focus-visible {
+  outline: 3px solid var(--pink-300);
+  outline-offset: 2px;
+}
+
+.row-detail-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1.25rem;
+  padding: 1.2rem 1.4rem;
+  margin: 0;
+}
+
+.row-detail-body dt {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+  font-weight: 700;
+  align-self: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed rgba(200,160,220,0.35);
+}
+
+.row-detail-body dt:last-of-type { border-bottom: none; }
+
+.row-detail-body dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  align-self: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed rgba(200,160,220,0.35);
+}
+
+.row-detail-body dd:last-of-type { border-bottom: none; }
+
+/* Selected row highlight */
+.data-table tbody tr.is-selected {
+  background: rgba(255,192,220,0.3) !important;
+  outline: 2px solid var(--pink-300);
+  outline-offset: -2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .btn-reset { grid-column: 1 / -1; }
+  .data-table th, .data-table td { padding: 0.6rem 0.6rem; font-size: 0.85rem; }
+}
+
+@media (max-width: 540px) {
+  body { padding: 1rem 0.5rem; }
+  .controls { grid-template-columns: 1fr; }
+  .table-wrap { overflow-x: auto; }
+  .data-table { min-width: 600px; }
+}
